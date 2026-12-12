@@ -1,0 +1,12 @@
+services:
+  hue:
+    image: gethue/hue:latest
+    container_name: mdx-hue
+    hostname: hue
+    ports:
+      - "127.0.0.1:8889:8888"
+    volumes:
+      - ./mdx-config/hue.ini:/usr/share/hue/desktop/conf/z-hadoop.ini:ro
+    depends_on:
+      - bigdata
+    restart: unless-stopped

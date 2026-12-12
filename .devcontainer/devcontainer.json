@@ -1,0 +1,23 @@
+{
+  "name": "MDX Big Data Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postStartCommand": "bash setup-lab.sh",
+  "forwardPorts": [9870, 8088, 8888, 8889],
+  "portsAttributes": {
+    "9870": {
+      "label": "Hadoop HDFS"
+    },
+    "8088": {
+      "label": "YARN"
+    },
+    "8888": {
+      "label": "JupyterLab"
+    },
+    "8889": {
+      "label": "Hue Portal"
+    }
+  }
+}
